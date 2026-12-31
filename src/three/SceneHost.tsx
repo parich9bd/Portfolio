@@ -24,7 +24,8 @@ export default function SceneHost() {
   const host = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const [ready, setReady] = useState(false)
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(false)
+  const [activated, setActivated] = useState(false)
   const [webgl] = useState(hasWebGL)
 
   useEffect(() => {
@@ -37,7 +38,10 @@ export default function SceneHost() {
   useEffect(() => {
     const el = host.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
+    const io = new IntersectionObserver(([e]) => {
+      setVisible(e.isIntersecting)
+      if (e.isIntersecting) setActivated(true)
+    })
     io.observe(el)
     return () => io.disconnect()
   }, [])
@@ -45,7 +49,7 @@ export default function SceneHost() {
   return (
     <div ref={host} className="scene" aria-hidden="true">
       <SceneFallback />
-      {!reduced && webgl && ready && (
+      {!reduced && webgl && ready && activated && (
         <Boundary>
           <Suspense fallback={null}>
             <HeroScene active={visible} reduced={reduced} />

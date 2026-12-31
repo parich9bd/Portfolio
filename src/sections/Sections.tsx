@@ -366,6 +366,7 @@ export function Projects() {
           return (
             <li
               key={p.title}
+              id={`project-${p.title.toLowerCase()}`}
               className={`proj reveal ${i % 2 ? "proj--flip" : ""}`}
             >
               <ProjectPreview title={p.title} video={p.video} poster={p.poster ?? p.image} posterFit={p.posterFit} isFa={isFa} />
@@ -376,8 +377,12 @@ export function Projects() {
                 </span>
 
                 <h3>{p.title}</h3>
+                <a className="proj__permalink" href={`#project-${p.title.toLowerCase()}`} aria-label={isFa ? `پیوند مستقیم پروژه ${p.title}` : `Direct link to ${p.title}`}>
+                  {isFa ? "پیوند مستقیم" : "Project link"} <span aria-hidden="true">↗</span>
+                </a>
 
                 <p>{description}</p>
+                {p.title === "VYBERN" && <p className="proj__recording-note">{isFa ? "این ویدیو نمونه‌ای توسعه‌ای را نشان می‌دهد و نسخه دقیق آن مشخص نیست. شاخه اصلی مخزن رابط پرداخت و پرو مجازی نمایش‌داده‌شده را ندارد؛ در شاخه توسعه، پرداخت محلی آزمایشی و پرو مجازی تجربی است." : "Recorded development prototype; the exact revision is unconfirmed. The repository’s default branch does not include the shown checkout or try-on interface. The development branch uses mock payments and experimental try-on."}</p>}
 
                 {p.stack.length > 0 && (
                   <ul className="tags" aria-label={isFa ? "فناوری‌ها" : "Technologies"}>

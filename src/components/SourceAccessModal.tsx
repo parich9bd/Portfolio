@@ -1,5 +1,5 @@
 import { ArrowUpRight, LockKeyhole, Mail, X } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { site } from "../data/site";
 
 type SourceAccessModalProps = {
@@ -11,15 +11,30 @@ export default function SourceAccessModal({
   open,
   onClose,
 }: SourceAccessModalProps) {
+  const dialogRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return;
 
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    const focusable = () => Array.from(dialog?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]') ?? []);
+    focusable()[0]?.focus();
+
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
     }
 
     window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      previousFocus?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -37,6 +52,7 @@ export default function SourceAccessModal({
     >
       <section
         className="source-modal"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="source-modal-title"
@@ -59,9 +75,8 @@ export default function SourceAccessModal({
         <h3 id="source-modal-title">Private Source Code</h3>
 
         <p>
-          My GitHub source code is not publicly available. If you are a
-          recruiter or potential employer interested in reviewing my work,
-          you can request access by email.
+          If you are a recruiter or potential employer interested in reviewing
+          project source code, you can request access by email.
         </p>
 
         <a

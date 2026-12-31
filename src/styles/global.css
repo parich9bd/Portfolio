@@ -2524,3 +2524,9 @@ dt {
 @media (min-width: 1101px) {
   .hero h1[dir="rtl"] { max-width: min(46rem, calc(100vw - 470px)); }
 }
+
+/* Direct project links account for the fixed navigation. */
+.proj[id] { scroll-margin-top: 7rem; }
+.proj__permalink { display: inline-flex; gap: .35rem; margin: .35rem 0 .6rem; color: var(--accent); font-size: .78rem; text-decoration: none; }
+.proj__permalink:hover { text-decoration: underline; }
+.proj__recording-note { border-inline-start: 2px solid var(--accent); padding-inline-start: .8rem; font-size: .86rem; }

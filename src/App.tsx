@@ -45,7 +45,19 @@ export default function App() {
     if (!isHomePage) return;
 
     window.history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+    const hash = window.location.hash;
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    // React renders the targets after the browser's initial fragment lookup.
+    const frame = window.requestAnimationFrame(() => {
+      let id = hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { return; }
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [isHomePage]);
 
   if (!isHomePage) {
