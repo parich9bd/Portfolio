@@ -1,3 +1,4 @@
+import ProjectPreview from "../components/ProjectPreview";
 import SectionHeading from "../components/SectionHeading";
 import { site } from "../data/site";
 import { projects } from "../data/projects";
@@ -7,16 +8,18 @@ import {
   ArrowUpRight,
   Github,
   Linkedin,
+  Instagram,
   LockKeyhole,
   X,
   Mail,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Contact({ onGitHubClick }: { onGitHubClick: () => void }) {
   const socialIcons = {
     GitHub: Github,
     LinkedIn: Linkedin,
+    Instagram: Instagram,
   };
 
   return (
@@ -204,12 +207,23 @@ export function Projects() {
     string | null
   >(null);
 
+  const sourceDialogRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!selectedSourceProject) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const dialog = sourceDialogRef.current;
+    const focusable = () => Array.from(dialog?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []);
+    focusable()[0]?.focus();
 
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setSelectedSourceProject(null);
+      } else if (event.key === "Tab") {
+        const items = focusable();
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
       }
     }
 
@@ -217,6 +231,7 @@ export function Projects() {
 
     return () => {
       window.removeEventListener("keydown", handleEscape);
+      previousFocus?.focus();
     };
   }, [selectedSourceProject]);
 
@@ -284,6 +299,26 @@ export function Projects() {
           "ارائه یک وب‌سایت واکنش‌گرا با تمرکز بر محتوا، کامپوننت‌های رابط کاربری قابل استفاده مجدد، محتوای صوتی و نمایش مقاله‌ها.",
       },
     },
+    VYBERN: {
+      category: "نمونه فروشگاه اینترنتی عینک",
+      description: "پروژه‌ای مستقل برای خرید عینک، شامل فروشگاه، پنل مدیریت و نمونه پرو مجازی.",
+      caseStudy: {
+        problem: "ساده‌تر کردن بررسی و انتخاب عینک به‌صورت آنلاین و فراهم کردن ابزار مدیریت محصولات.",
+        approach: "فروشگاه، بخش مدیریت و نمونه پرو مجازی را با رابط وب و API مجزا پیاده‌سازی کردم.",
+        implementation: "فرانت‌اند با Next.js، React، TypeScript، Tailwind CSS و GSAP و بک‌اند با Fastify، Prisma، PostgreSQL و Redis ساخته شده است.",
+        results: "نمونه شامل مرور محصولات، فرایندهای خرید، مدیریت و پرو مجازی است. پرداخت در محیط محلی آزمایشی است.",
+      },
+    },
+    REBEL: {
+      category: "نمونه همراه VPN برای macOS",
+      description: "نمونه‌ای بومی برای مدیریت پروفایل‌ها و نمایش وضعیت اتصال VPN در macOS با استفاده از OpenVPN Connect.",
+      caseStudy: {
+        problem: "گردآوری پروفایل‌ها، وضعیت اتصال و اطلاعات ترافیک VPN در یک رابط دسکتاپ.",
+        approach: "یک برنامه همراه بومی بر پایه OpenVPN Connect ساختم؛ موتور مستقل VPN بخشی از این نمونه نیست.",
+        implementation: "رابط Swift و SwiftUI انتخاب پروفایل و کنترل اتصال را فراهم می‌کند و وضعیت گزارش‌شده توسط macOS و ترافیک قابل انتساب به تونل را نمایش می‌دهد.",
+        results: "نمونه macOS پروفایل‌ها، وضعیت اتصال و در صورت شناسایی تونل، ترافیک مشاهده‌شده را نشان می‌دهد.",
+      },
+    },
   };
 
   return (
@@ -292,6 +327,7 @@ export function Projects() {
       className="sec"
       aria-labelledby="work-h"
       dir={isFa ? "rtl" : "ltr"}
+      lang={isFa ? "fa" : "en"}
     >
       <div className="projects__heading">
         <SectionHeading index="02" id="work-h">
@@ -324,25 +360,7 @@ export function Projects() {
               key={p.title}
               className={`proj reveal ${i % 2 ? "proj--flip" : ""}`}
             >
-              <div
-                className="proj__art"
-                style={{ ["--h" as string]: p.hue }}
-                role="img"
-                aria-label={
-                  isFa ? `پیش‌نمایش پروژه ${p.title}` : `${p.title} preview`
-                }
-              >
-                {p.image && (
-                  <img
-                    src={p.image}
-                    alt=""
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.hidden = true;
-                    }}
-                  />
-                )}
-              </div>
+              <ProjectPreview title={p.title} video={p.video} poster={p.poster ?? p.image} posterFit={p.posterFit} isFa={isFa} />
 
               <div className="proj__body">
                 <span className="mono">
@@ -353,11 +371,13 @@ export function Projects() {
 
                 <p>{description}</p>
 
-                <ul className="tags">
-                  {p.stack.map((technology) => (
-                    <li key={technology}>{technology}</li>
-                  ))}
-                </ul>
+                {p.stack.length > 0 && (
+                  <ul className="tags" aria-label={isFa ? "فناوری‌ها" : "Technologies"}>
+                    {p.stack.map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                )}
 
                 {isFa && translated?.caseStudy && (
                   <details className="proj__case-study">
@@ -379,7 +399,7 @@ export function Projects() {
                   </details>
                 )}
 
-                {!isFa && p.caseStudy && (
+                {(!isFa || !translated?.caseStudy) && p.caseStudy && (
                   <details className="proj__case-study">
                     <summary>Case study</summary>
 
@@ -436,6 +456,8 @@ export function Projects() {
         >
           <section
             className="source-modal"
+            ref={sourceDialogRef}
+            lang={isFa ? "fa" : "en"}
             role="dialog"
             aria-modal="true"
             aria-labelledby="source-modal-title"

@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Instagram, Linkedin } from "lucide-react";
 import { site } from "../data/site";
 
 type FooterProps = {
@@ -9,6 +9,7 @@ export default function Footer({ onGitHubClick }: FooterProps) {
   const socialIcons = {
     GitHub: Github,
     LinkedIn: Linkedin,
+    Instagram: Instagram,
   };
 
   return (

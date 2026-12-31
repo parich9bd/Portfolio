@@ -7,6 +7,9 @@ export interface Project {
   source?: string;
   hue: number;
   image?: string;
+  video?: string;
+  poster?: string;
+  posterFit?: "contain" | "cover";
   caseStudy?: {
     problem: string;
     approach: string;
@@ -33,15 +36,16 @@ export const projects: Project[] = [
     ],
     hue: 160,
     image: "/images/shappet.webp",
+    video: "/videos/shappet.mp4",
     caseStudy: {
       problem:
         "Build a complete online pet shop with customer-facing shopping features and administrative tools.",
       approach:
-        "Separate the frontend, backend API, database, and admin functionality into maintainable application layers.",
+        "I organised the storefront, API, database and administration features into separate application layers.",
       implementation:
         "Developed reusable interfaces, REST APIs, product CRUD operations, JWT authentication, and role-based access control.",
       results:
-        "Delivered a deployed full-stack e-commerce application with persistent data and product and order management features.",
+        "The project brings customer shopping flows and product and order management into one application.",
     },
   },
   {
@@ -61,11 +65,12 @@ export const projects: Project[] = [
     ],
     hue: 200,
     image: "/images/torino.webp",
+    video: "/videos/torino.mp4",
     caseStudy: {
       problem:
         "Create a responsive travel booking experience with tour discovery, date-based search, and user account flows.",
       approach:
-        "Organize the application into reusable components and distinct public, authentication, booking, and dashboard sections.",
+        "I organised reusable components across public, authentication, booking and dashboard sections.",
       implementation:
         "Used TanStack Query for server-state management, Zustand for shared client state, and React Hook Form with Yup for form validation.",
       results:
@@ -80,15 +85,48 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Lucide React"],
     hue: 280,
     image: "/images/nava.webp",
+    video: "/videos/nava.mp4",
     caseStudy: {
       problem:
         "Create a welcoming digital space for psychology-related content with a consistent visual identity.",
       approach:
-        "Use responsive layouts, thoughtful typography, and reusable components to create a cohesive browsing experience.",
+        "I built responsive layouts and reusable components around a consistent typographic style.",
       implementation:
         "Built with Next.js App Router, TypeScript, Tailwind CSS, and Lucide React.",
       results:
         "Delivered a responsive content-focused website with reusable UI components, audio content, and article presentation.",
+    },
+  },
+  {
+    title: "VYBERN",
+    category: "Eyewear E-Commerce Demo",
+    description: "An eyewear shopping experience bringing together a storefront, admin interface and virtual try-on demo.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Fastify", "Prisma", "PostgreSQL", "Redis"],
+    hue: 20,
+    poster: "/images/vybern-cover.webp",
+    posterFit: "contain",
+    video: "/videos/vybern.mp4",
+    caseStudy: {
+      problem: "Make eyewear easier to explore online while providing tools to manage the catalogue.",
+      approach: "I built an independent storefront alongside administration and a virtual try-on demo, separating the web interface from the API.",
+      implementation: "The Next.js storefront uses React, TypeScript, Tailwind CSS and GSAP; the backend uses Fastify, Prisma, PostgreSQL and Redis.",
+      results: "The demo covers catalogue and shopping flows, administration and virtual try-on. Payments use a mock provider locally.",
+    },
+  },
+  {
+    title: "REBEL",
+    category: "macOS Companion Prototype",
+    description: "A macOS VPN companion prototype exploring a focused desktop interface.",
+    stack: ["Swift", "SwiftUI", "OpenVPN Connect"],
+    hue: 10,
+    poster: "/images/rebel-cover.webp",
+    posterFit: "contain",
+    video: "/videos/rebel.mp4",
+    caseStudy: {
+      problem: "Bring VPN profiles, connection state and traffic information into a focused macOS interface.",
+      approach: "I built a native companion around OpenVPN Connect rather than claiming a standalone VPN engine.",
+      implementation: "Swift and SwiftUI power profile selection and connection controls; the app displays macOS-reported states and attributable tunnel traffic.",
+      results: "A macOS prototype showing profiles, connection states and observed traffic when the tunnel can be identified.",
     },
   },
 ];

@@ -15,6 +15,7 @@ export const site = {
 
   socials: [
     { label: "GitHub", href: "https://github.com/parichabd" },
+    { label: "Instagram", href: "https://www.instagram.com/webpari.exe/" },
     {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/zahra-abedzadeh-187a43434?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
