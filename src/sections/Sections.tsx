@@ -69,13 +69,13 @@ export function Contact({ onGitHubClick }: { onGitHubClick: () => void }) {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Visit my ${s.label} profile`}
+                  aria-label={s.label === "Instagram" ? "Visit @webpari.exe on Instagram" : `Visit my ${s.label} profile`}
                 >
                   <span className="social-link__icon">
                     {Icon && <Icon size={19} strokeWidth={1.8} />}
                   </span>
 
-                  <span>{s.label}</span>
+                  <span>{s.label === "Instagram" ? "@webpari.exe" : s.label}</span>
 
                   <ArrowUpRight
                     className="social-link__arrow"

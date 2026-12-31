@@ -2478,3 +2478,13 @@ dt {
 .upcoming__card p { margin: 0; line-height: 1.7; color: var(--muted, #aaa); }
 @media (max-width: 760px) { .upcoming__grid { grid-template-columns: 1fr; } .upcoming__top { margin-bottom: 1.25rem; } }
 @media (prefers-reduced-motion: reduce) { .upcoming__card { transition: none; } .upcoming__card:hover { transform: none; } }
+
+/* Upcoming work visibility and status */
+#upcoming { scroll-margin-top: 6rem; }
+.upcoming__heading { align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255, 91, 58, .3); }
+.upcoming__card { position: relative; overflow: hidden; border-radius: 12px; background-color: #111219; }
+.upcoming__card::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--accent), transparent 80%); }
+.upcoming__status { display: inline-flex; align-items: center; gap: .45rem; width: fit-content; padding: .35rem .65rem; border: 1px solid rgba(255, 91, 58, .35); border-radius: 999px; background: rgba(255, 91, 58, .08); letter-spacing: .03em; }
+.upcoming__status::before { content: ""; width: .38rem; height: .38rem; flex: none; border-radius: 50%; background: currentColor; }
+@media (min-width: 861px) and (max-width: 1120px) { .nav nav { gap: 1rem; } .nav ul { gap: .8rem; } .nav ul a { font-size: .78rem; } }
+@media (prefers-reduced-motion: reduce) { .social-link:hover .social-link__icon, .social-link:hover .social-link__arrow, .footer__social-link:hover > svg:last-child { transform: none; } }

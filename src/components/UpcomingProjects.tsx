@@ -23,11 +23,11 @@ export default function UpcomingProjects() {
   const [language, setLanguage] = useState<"en" | "fa">("en");
   const isFa = language === "fa";
   return (
-    <section className="sec upcoming" aria-labelledby="upcoming-heading" lang={language} dir={isFa ? "rtl" : "ltr"}>
+    <section id="upcoming" className="sec upcoming" aria-labelledby="upcoming-heading" lang={language} dir={isFa ? "rtl" : "ltr"}>
       <div className="upcoming__heading">
         <div>
           <span className="upcoming__eyebrow">{isFa ? "در مسیر ساخت" : "ON THE HORIZON"}</span>
-          <h2 id="upcoming-heading">{isFa ? "پروژه‌های آینده" : "What’s next"}</h2>
+          <h2 id="upcoming-heading">{isFa ? "پروژه‌های آینده" : "Upcoming Projects"}</h2>
         </div>
         <button type="button" className="section-language-toggle" onClick={() => setLanguage(isFa ? "en" : "fa")} aria-label={isFa ? "Switch to English" : "تغییر به فارسی"}>
           {isFa ? "EN ↗" : "فا ↗"}

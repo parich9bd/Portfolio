@@ -50,10 +50,10 @@ export default function Footer({ onGitHubClick }: FooterProps) {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Visit my ${s.label} profile`}
+                  aria-label={s.label === "Instagram" ? "Visit @webpari.exe on Instagram" : `Visit my ${s.label} profile`}
                 >
                   {Icon && <Icon size={17} strokeWidth={1.8} />}
-                  <span>{s.label}</span>
+                  <span>{s.label === "Instagram" ? "@webpari.exe" : s.label}</span>
                   <ArrowUpRight size={12} aria-hidden="true" />
                 </a>
               )}

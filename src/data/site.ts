@@ -26,6 +26,7 @@ export const site = {
     { label: "Home", id: "home" },
     { label: "About", id: "about" },
     { label: "Projects", id: "projects" },
+    { label: "Upcoming Work", id: "upcoming" },
     { label: "Skills", id: "skills" },
     { label: "Experience", id: "experience" },
     { label: "Contact", id: "contact" },
