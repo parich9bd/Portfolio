@@ -173,7 +173,7 @@ export default function Hero() {
       <div className="hero__layout">
         <div className="hero__copy">
           <p className="mono hero__kicker">
-            <Typewriter
+            {isFa ? "توسعه‌دهنده فرانت‌اند" : reduced ? "Frontend Developer" : <Typewriter
               options={{
                 strings: [
                   "Frontend Developer",
@@ -186,20 +186,21 @@ export default function Hero() {
                 deleteSpeed: 25,
                 cursor: "|",
               }}
-            />
+            />}
           </p>
 
-          <h1 id="hero-title">
+          <h1 id="hero-title" lang={isFa ? "fa" : "en"} dir={isFa ? "rtl" : "ltr"}>
             <span className="sr-only">{site.brand}: </span>
 
-            {site.headline.map((line) => (
+            {(isFa ? ["توسعه‌دهنده", "فرانت‌اند", "تجربه‌های وب"] : ["FRONTEND", "DEVELOPER", "CREATIVE WEB"]).map((line) => (
               <span className="hero__line" key={line}>
                 <span>{line}</span>
               </span>
             ))}
           </h1>
 
-          <div className="hero__meta">
+          <div className="hero__meta" lang={isFa ? "fa" : "en"} dir={isFa ? "rtl" : "ltr"}>
+            <p className="hero__stack" dir="ltr">React <span> / </span> Next.js <span> / </span> TypeScript</p>
             <div className="hero__description">
               <p dir={isFa ? "rtl" : "ltr"}>
                 {isFa
@@ -220,11 +221,11 @@ export default function Hero() {
 
             <div className="row">
               <Button href="#projects">
-                {isFa ? "مشاهده پروژه‌ها" : "Explore my work"}
+                {isFa ? "مشاهده پروژه‌ها" : "View Projects"}
               </Button>
 
               <Button href="#contact" variant="ghost">
-                {isFa ? "ارتباط با من" : "Let’s connect"}
+                {isFa ? "ارتباط با من" : "Contact"}
               </Button>
             </div>
           </div>

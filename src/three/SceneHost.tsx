@@ -45,7 +45,7 @@ export default function SceneHost() {
   return (
     <div ref={host} className="scene" aria-hidden="true">
       <SceneFallback />
-      {webgl && ready && (
+      {!reduced && webgl && ready && (
         <Boundary>
           <Suspense fallback={null}>
             <HeroScene active={visible} reduced={reduced} />

@@ -287,7 +287,7 @@ export function Projects() {
     Nava: {
       category: "توسعه وب‌سایت",
       description:
-        "یک وب‌سایت واکنش‌گرا با محوریت روان‌شناسی که از تایپوگرافی اختصاصی، چیدمان‌های قابل استفاده مجدد، محتوای صوتی و نمایش مقاله‌ها بهره می‌برد.",
+        "یک وب‌سایت واکنش‌گرا با محوریت روان‌شناسی که از تایپوگرافی اختصاصی، چیدمان‌های قابل استفاده مجدد، پخش‌کننده صوتی و نمایش مقاله‌ها بهره می‌برد.",
       caseStudy: {
         problem:
           "ایجاد فضایی دیجیتال و خوشایند برای محتوای مرتبط با روان‌شناسی، با هویت بصری یکپارچه.",
@@ -296,7 +296,7 @@ export function Projects() {
         implementation:
           "توسعه با Next.js App Router، زبان TypeScript، فریم‌ورک Tailwind CSS و کتابخانه Lucide React.",
         results:
-          "ارائه یک وب‌سایت واکنش‌گرا با تمرکز بر محتوا، کامپوننت‌های رابط کاربری قابل استفاده مجدد، محتوای صوتی و نمایش مقاله‌ها.",
+          "ساخت وب‌سایتی واکنش‌گرا برای نمایش مقاله و پخش صوت؛ فایل صوتی باید جداگانه تأمین شود.",
       },
     },
     VYBERN: {
@@ -319,6 +319,14 @@ export function Projects() {
         results: "نمونه macOS پروفایل‌ها، وضعیت اتصال و در صورت شناسایی تونل، ترافیک مشاهده‌شده را نشان می‌دهد.",
       },
     },
+  };
+
+  const context: Record<string, { en: { role: string; limitations: string }; fa: { role: string; limitations: string } }> = {
+    Shappet: { en: { role: "I developed storefront and administration features and backend APIs. Project commissioning is not specified.", limitations: "Checkout is shown as UI; live payments are not verified. SMS activation depends on the provider." }, fa: { role: "قابلیت‌های فروشگاه و مدیریت و APIهای بک‌اند را توسعه دادم. نوع سفارش پروژه مشخص نشده است.", limitations: "پرداخت در نمونه به‌صورت رابط کاربری نمایش داده می‌شود و پرداخت واقعی تأیید نشده است. فعال‌سازی پیامک به ارائه‌دهنده وابسته است." } },
+    Torino: { en: { role: "I developed the responsive travel interface and booking-related flows. Project commissioning is not specified.", limitations: "Live booking and payment processing are not verified in this portfolio demo." }, fa: { role: "رابط واکنش‌گرای سفر و مسیرهای مرتبط با رزرو را توسعه دادم. نوع سفارش پروژه مشخص نشده است.", limitations: "عملکرد رزرو و پرداخت واقعی در این نمونه پورتفولیو تأیید نشده است." } },
+    Nava: { en: { role: "I developed the content-focused website and reusable interface. Project commissioning is not specified.", limitations: "The audio player requires a separately supplied audio file; deployment is not verified here." }, fa: { role: "وب‌سایت محتوایی و رابط قابل استفاده مجدد آن را توسعه دادم. نوع سفارش پروژه مشخص نشده است.", limitations: "پخش‌کننده به فایل صوتی جداگانه نیاز دارد؛ انتشار سایت در اینجا تأیید نشده است." } },
+    VYBERN: { en: { role: "I developed this independent eyewear commerce project across the storefront and administration interface.", limitations: "Payments use a mock provider locally; virtual try-on is experimental and not a fitting guarantee." }, fa: { role: "این پروژه مستقل فروش عینک را در بخش فروشگاه و رابط مدیریت توسعه دادم.", limitations: "پرداخت در محیط محلی آزمایشی است؛ پرو مجازی نمونه‌ای تجربی است و تناسب عینک را تضمین نمی‌کند." } },
+    REBEL: { en: { role: "I developed the native macOS companion prototype. Project commissioning is not specified.", limitations: "OpenVPN Connect handles the connection; a standalone VPN engine and iOS tunnel are not delivered. Traffic is shown only when attributable." }, fa: { role: "نمونه برنامه همراه بومی macOS را توسعه دادم. نوع سفارش پروژه مشخص نشده است.", limitations: "اتصال با OpenVPN Connect انجام می‌شود؛ موتور مستقل VPN و تونل iOS ارائه نشده‌اند. ترافیک فقط در صورت انتساب به تونل نمایش داده می‌شود." } },
   };
 
   return (
@@ -387,14 +395,20 @@ export function Projects() {
                       <dt>مسئله</dt>
                       <dd>{translated.caseStudy.problem}</dd>
 
-                      <dt>راهکار</dt>
+                      <dt>نقش من</dt>
+                      <dd>{context[p.title].fa.role}</dd>
+
+                      <dt>رویکرد فنی</dt>
                       <dd>{translated.caseStudy.approach}</dd>
 
                       <dt>پیاده‌سازی</dt>
                       <dd>{translated.caseStudy.implementation}</dd>
 
-                      <dt>نتیجه</dt>
+                      <dt>قابلیت‌های نمایش‌داده‌شده</dt>
                       <dd>{translated.caseStudy.results}</dd>
+
+                      <dt>محدودیت‌ها</dt>
+                      <dd>{context[p.title].fa.limitations}</dd>
                     </dl>
                   </details>
                 )}
@@ -407,14 +421,20 @@ export function Projects() {
                       <dt>Problem</dt>
                       <dd>{p.caseStudy.problem}</dd>
 
-                      <dt>Approach</dt>
+                      <dt>My role</dt>
+                      <dd>{context[p.title].en.role}</dd>
+
+                      <dt>Technical approach</dt>
                       <dd>{p.caseStudy.approach}</dd>
 
                       <dt>Implementation</dt>
                       <dd>{p.caseStudy.implementation}</dd>
 
-                      <dt>Results</dt>
+                      <dt>Demonstrated features</dt>
                       <dd>{p.caseStudy.results}</dd>
+
+                      <dt>Current limitations</dt>
+                      <dd>{context[p.title].en.limitations}</dd>
                     </dl>
                   </details>
                 )}

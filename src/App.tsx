@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import SourceAccessModal from "./components/SourceAccessModal";
 import Navbar from "./components/Navbar";
 import UpcomingProjects from "./components/UpcomingProjects";
+import Services from "./components/Services";
 import Footer from "./components/Footer";
 import Hero from "./sections/Hero";
 import {
@@ -75,6 +76,7 @@ export default function App() {
         <About />
         <Projects />
         <UpcomingProjects />
+        <Services />
         <Skills />
         <Experience />
         <Process />

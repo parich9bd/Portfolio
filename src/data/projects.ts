@@ -28,7 +28,6 @@ export const projects: Project[] = [
       "Next.js",
       "React",
       "JavaScript",
-      "Tailwind CSS",
       "Node.js",
       "Express.js",
       "MariaDB",
@@ -57,7 +56,6 @@ export const projects: Project[] = [
       "Next.js",
       "React",
       "JavaScript",
-      "Tailwind CSS",
       "TanStack Query",
       "Zustand",
       "React Hook Form",
@@ -81,7 +79,7 @@ export const projects: Project[] = [
     title: "Nava",
     category: "Website Development",
     description:
-      "A responsive psychology-focused website featuring custom typography, reusable layouts, audio content, and article presentation.",
+      "A responsive psychology-focused website featuring custom typography, reusable layouts, an audio player and article presentation.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Lucide React"],
     hue: 280,
     image: "/images/nava.webp",
@@ -94,7 +92,7 @@ export const projects: Project[] = [
       implementation:
         "Built with Next.js App Router, TypeScript, Tailwind CSS, and Lucide React.",
       results:
-        "Delivered a responsive content-focused website with reusable UI components, audio content, and article presentation.",
+        "Built a responsive site with article presentation and an audio player; the audio file must be supplied separately.",
     },
   },
   {
