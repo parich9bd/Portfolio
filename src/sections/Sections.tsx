@@ -145,7 +145,16 @@ export function About() {
 
       <div className="about">
         <figure className="about__photo reveal">
-          <div className="about__privacy-mark" aria-hidden="true"><span>PARI</span></div>
+          <img
+            src="/pari.webp"
+            alt={
+              isFa
+                ? "پریچهر، توسعه‌دهنده خلاق فرانت‌اند"
+                : "Parichehr, Creative Frontend Developer"
+            }
+            loading="lazy"
+            decoding="async"
+          />
 
           <figcaption className="about__badge mono">
             {isFa

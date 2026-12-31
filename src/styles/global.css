@@ -2530,7 +2530,3 @@ dt {
 .proj__permalink { display: inline-flex; gap: .35rem; margin: .35rem 0 .6rem; color: var(--accent); font-size: .78rem; text-decoration: none; }
 .proj__permalink:hover { text-decoration: underline; }
 .proj__recording-note { border-inline-start: 2px solid var(--accent); padding-inline-start: .8rem; font-size: .86rem; }
-
-/* Portrait-free About visual */
-.about__privacy-mark { height: 100%; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(255, 91, 58, .16), transparent 48%); }
-.about__privacy-mark span { color: var(--ink); font: 800 clamp(2.5rem, 5vw, 4.5rem) var(--font-display); letter-spacing: .2em; padding-inline-start: .2em; }
