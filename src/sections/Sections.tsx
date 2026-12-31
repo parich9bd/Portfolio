@@ -145,16 +145,7 @@ export function About() {
 
       <div className="about">
         <figure className="about__photo reveal">
-          <img
-            src="/pari.webp"
-            alt={
-              isFa
-                ? "پریچهر، توسعه‌دهنده خلاق فرانت‌اند"
-                : "Parichehr, Creative Frontend Developer"
-            }
-            loading="lazy"
-            decoding="async"
-          />
+          <div className="about__privacy-mark" aria-hidden="true"><span>PARI</span></div>
 
           <figcaption className="about__badge mono">
             {isFa
@@ -301,12 +292,12 @@ export function Projects() {
     },
     VYBERN: {
       category: "نمونه فروشگاه اینترنتی عینک",
-      description: "پروژه‌ای مستقل برای خرید عینک، شامل فروشگاه، پنل مدیریت و نمونه پرو مجازی.",
+      description: "پروژه‌ای مستقل برای فروش عینک، با فروشگاه، پنل مدیریت و پرو مجازی تجربی.",
       caseStudy: {
         problem: "ساده‌تر کردن بررسی و انتخاب عینک به‌صورت آنلاین و فراهم کردن ابزار مدیریت محصولات.",
         approach: "فروشگاه، بخش مدیریت و نمونه پرو مجازی را با رابط وب و API مجزا پیاده‌سازی کردم.",
         implementation: "فرانت‌اند با Next.js، React، TypeScript، Tailwind CSS و GSAP و بک‌اند با Fastify، Prisma، PostgreSQL و Redis ساخته شده است.",
-        results: "نمونه شامل مرور محصولات، فرایندهای خرید، مدیریت و پرو مجازی است. پرداخت در محیط محلی آزمایشی است.",
+        results: "پروژه توسعه‌ای شامل مرور محصولات، فرایندهای خرید، مدیریت و بررسی پرو مجازی تجربی است. پرداخت در محیط محلی آزمایشی است.",
       },
     },
     REBEL: {
@@ -369,7 +360,7 @@ export function Projects() {
               id={`project-${p.title.toLowerCase()}`}
               className={`proj reveal ${i % 2 ? "proj--flip" : ""}`}
             >
-              <ProjectPreview title={p.title} video={p.video} poster={p.poster ?? p.image} posterFit={p.posterFit} isFa={isFa} />
+              <ProjectPreview title={p.title} video={p.video} poster={p.poster ?? p.image} posterFit={p.posterFit} videoFit={p.videoFit} isFa={isFa} />
 
               <div className="proj__body">
                 <span className="mono">
@@ -382,7 +373,7 @@ export function Projects() {
                 </a>
 
                 <p>{description}</p>
-                {p.title === "VYBERN" && <p className="proj__recording-note">{isFa ? "این ویدیو نمونه‌ای توسعه‌ای را نشان می‌دهد و نسخه دقیق آن مشخص نیست. شاخه اصلی مخزن رابط پرداخت و پرو مجازی نمایش‌داده‌شده را ندارد؛ در شاخه توسعه، پرداخت محلی آزمایشی و پرو مجازی تجربی است." : "Recorded development prototype; the exact revision is unconfirmed. The repository’s default branch does not include the shown checkout or try-on interface. The development branch uses mock payments and experimental try-on."}</p>}
+                {p.title === "VYBERN" && <p className="proj__recording-note">{isFa ? "تصویر مدل مصنوعی و صرفاً برای نمایش ایده است؛ شواهد ردیابی زنده نیست. ویدیو نمونه‌ای توسعه‌ای است و نسخه دقیق آن مشخص نیست. شاخه اصلی مخزن رابط پرداخت و پرو مجازی نمایش‌داده‌شده را ندارد؛ پرداخت محلی آزمایشی و پرو مجازی تجربی است." : "The synthetic model is an illustration, not evidence of live tracking. This video is a development prototype of unconfirmed revision; the repository’s default branch does not include the shown checkout or try-on interface. Development payments are mocked and try-on is experimental."}</p>}
 
                 {p.stack.length > 0 && (
                   <ul className="tags" aria-label={isFa ? "فناوری‌ها" : "Technologies"}>

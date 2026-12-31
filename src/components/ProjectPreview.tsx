@@ -7,10 +7,11 @@ interface ProjectPreviewProps {
   video?: string;
   poster?: string;
   posterFit?: "contain" | "cover";
+  videoFit?: "contain" | "cover";
   isFa?: boolean;
 }
 
-export default function ProjectPreview({ title, video, poster, posterFit = "cover", isFa = false }: ProjectPreviewProps) {
+export default function ProjectPreview({ title, video, poster, posterFit = "cover", videoFit = "cover", isFa = false }: ProjectPreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
@@ -48,7 +49,7 @@ export default function ProjectPreview({ title, video, poster, posterFit = "cove
     <div className="proj__art" ref={containerRef}>
       {poster && !posterFailed && <img style={{ objectFit: posterFit }} src={poster} alt={isFa ? `پیش‌نمایش ${title}` : `${title} preview`} loading="lazy" onError={() => setPosterFailed(true)} />}
       {video && near && !failed && (
-        <video ref={videoRef} src={video} preload="none" muted loop playsInline
+        <video ref={videoRef} src={video} style={{ objectFit: videoFit }} preload="none" muted loop playsInline
           aria-label={isFa ? `پیش‌نمایش ویدیویی ${title}` : `${title} video preview`} className={playing ? "is-playing" : ""}
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onError={() => { setPlaying(false); setFailed(true); }} />

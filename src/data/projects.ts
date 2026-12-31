@@ -10,6 +10,7 @@ export interface Project {
   video?: string;
   poster?: string;
   posterFit?: "contain" | "cover";
+  videoFit?: "contain" | "cover";
   caseStudy?: {
     problem: string;
     approach: string;
@@ -98,17 +99,18 @@ export const projects: Project[] = [
   {
     title: "VYBERN",
     category: "Eyewear E-Commerce Demo",
-    description: "An eyewear shopping experience bringing together a storefront, admin interface and virtual try-on demo.",
+    description: "An independent eyewear project exploring a storefront, admin interface and experimental virtual try-on.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Fastify", "Prisma", "PostgreSQL", "Redis"],
     hue: 20,
-    poster: "/images/vybern-cover.webp",
+    poster: "/images/vybern-cover-concept.webp",
     posterFit: "contain",
-    video: "/videos/vybern.mp4",
+    videoFit: "contain",
+    video: "/videos/vybern-concept.mp4",
     caseStudy: {
       problem: "Make eyewear easier to explore online while providing tools to manage the catalogue.",
       approach: "I built an independent storefront alongside administration and a virtual try-on demo, separating the web interface from the API.",
       implementation: "The Next.js storefront uses React, TypeScript, Tailwind CSS and GSAP; the backend uses Fastify, Prisma, PostgreSQL and Redis.",
-      results: "The demo covers catalogue and shopping flows, administration and virtual try-on. Payments use a mock provider locally.",
+      results: "The development project explores catalogue and shopping flows, administration and experimental virtual try-on. Payments use a mock provider locally.",
     },
   },
   {
