@@ -319,6 +319,16 @@ export function Projects() {
         results: "نمونه macOS پروفایل‌ها، وضعیت اتصال و در صورت شناسایی تونل، ترافیک مشاهده‌شده را نشان می‌دهد.",
       },
     },
+    "RTL Evidence Lab": {
+      category: "نمونه بررسی شواهد دوزبانه",
+      description: "محیطی دوزبانه برای بررسی مقادیر جدول‌های PDF، مشاهده شواهد منبع و خروجی JSON ساختاریافته پس از بازبینی انسانی.",
+      caseStudy: {
+        problem: "بررسی مقادیر جدول‌های PDF به ارتباطی روشن میان هر مقدار و شواهد منبع نیاز دارد.",
+        approach: "محیط فارسی و انگلیسی با چیدمان راست‌به‌چپ و چپ‌به‌راست، بررسی شواهد PDF و بازبینی انسانی را پشتیبانی می‌کند.",
+        implementation: "این نمونه محلی Next.js و PDF.js را با FastAPI و SQLite، بازیابی نشست، Playwright و GitHub Actions ترکیب می‌کند.",
+        results: "بازبینان می‌توانند نشست را بازیابی کرده و خروجی JSON ساختاریافته و تأییدشده پس از بازبینی انسانی دریافت کنند.",
+      },
+    },
   };
 
   const context: Record<string, { en: { role: string; limitations: string }; fa: { role: string; limitations: string } }> = {
@@ -327,6 +337,8 @@ export function Projects() {
     Nava: { en: { role: "I developed the content-focused website and reusable interface. Project commissioning is not specified.", limitations: "The audio player requires a separately supplied audio file; deployment is not verified here." }, fa: { role: "وب‌سایت محتوایی و رابط قابل استفاده مجدد آن را توسعه دادم. نوع سفارش پروژه مشخص نشده است.", limitations: "پخش‌کننده به فایل صوتی جداگانه نیاز دارد؛ انتشار سایت در اینجا تأیید نشده است." } },
     VYBERN: { en: { role: "I developed this independent eyewear commerce project across the storefront and administration interface.", limitations: "Payments use a mock provider locally; virtual try-on is experimental and not a fitting guarantee." }, fa: { role: "این پروژه مستقل فروش عینک را در بخش فروشگاه و رابط مدیریت توسعه دادم.", limitations: "پرداخت در محیط محلی آزمایشی است؛ پرو مجازی نمونه‌ای تجربی است و تناسب عینک را تضمین نمی‌کند." } },
     REBEL: { en: { role: "I developed the native macOS companion prototype. Project commissioning is not specified.", limitations: "OpenVPN Connect handles the connection; a standalone VPN engine and iOS tunnel are not delivered. Traffic is shown only when attributable." }, fa: { role: "نمونه برنامه همراه بومی macOS را توسعه دادم. نوع سفارش پروژه مشخص نشده است.", limitations: "اتصال با OpenVPN Connect انجام می‌شود؛ موتور مستقل VPN و تونل iOS ارائه نشده‌اند. ترافیک فقط در صورت انتساب به تونل نمایش داده می‌شود." } },
+
+    "RTL Evidence Lab": { en: { role: "I developed this bilingual evidence review workspace as a local portfolio demo.", limitations: "PDF values require human review before structured JSON export." }, fa: { role: "این محیط دوزبانه بررسی شواهد را به‌عنوان نمونه محلی پورتفولیو توسعه دادم.", limitations: "مقادیر PDF پیش از خروجی JSON ساختاریافته به بازبینی انسانی نیاز دارند." } },
   };
 
   return (
@@ -369,7 +381,7 @@ export function Projects() {
               id={`project-${p.title.toLowerCase()}`}
               className={`proj reveal ${i % 2 ? "proj--flip" : ""}`}
             >
-              <ProjectPreview title={p.title} video={p.video} poster={p.poster ?? p.image} posterFit={p.posterFit} videoFit={p.videoFit} isFa={isFa} />
+              <ProjectPreview title={p.title} video={p.video} poster={p.poster ?? p.image} posterFit={p.posterFit} videoFit={p.videoFit} isFa={isFa} autoPlay={p.autoPlay} />
 
               <div className="proj__body">
                 <span className="mono">
@@ -448,6 +460,13 @@ export function Projects() {
                   {p.live && (
                     <a href={p.live} target="_blank" rel="noopener noreferrer">
                       {isFa ? "مشاهده پروژه" : "Live project"}
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {p.publicSource && (
+                    <a href={p.publicSource} target="_blank" rel="noopener noreferrer">
+                      {isFa ? "کد منبع" : "Source code"}
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                   )}

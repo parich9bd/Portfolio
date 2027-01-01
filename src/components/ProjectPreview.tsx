@@ -9,12 +9,14 @@ interface ProjectPreviewProps {
   posterFit?: "contain" | "cover";
   videoFit?: "contain" | "cover";
   isFa?: boolean;
+  autoPlay?: boolean;
 }
 
-export default function ProjectPreview({ title, video, poster, posterFit = "cover", videoFit = "cover", isFa = false }: ProjectPreviewProps) {
+export default function ProjectPreview({ title, video, poster, posterFit = "cover", videoFit = "cover", isFa = false, autoPlay = false }: ProjectPreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
@@ -27,6 +29,7 @@ export default function ProjectPreview({ title, video, poster, posterFit = "cove
       if (entry.isIntersecting) setNear(true);
     }, { rootMargin: "300px" });
     const visibilityObserver = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
       if (!entry.isIntersecting) videoRef.current?.pause();
     });
     nearObserver.observe(node);
@@ -37,6 +40,12 @@ export default function ProjectPreview({ title, video, poster, posterFit = "cove
   useEffect(() => {
     if (reducedMotion) videoRef.current?.pause();
   }, [reducedMotion]);
+
+  useEffect(() => {
+    if (autoPlay && visible && near && !reducedMotion && !failed) {
+      videoRef.current?.play().catch(() => { /* The play control remains available. */ });
+    }
+  }, [autoPlay, visible, near, reducedMotion, failed]);
 
   async function togglePlayback() {
     const element = videoRef.current;

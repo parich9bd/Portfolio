@@ -5,12 +5,14 @@ export interface Project {
   stack: string[];
   live?: string;
   source?: string;
+  publicSource?: string;
   hue: number;
   image?: string;
   video?: string;
   poster?: string;
   posterFit?: "contain" | "cover";
   videoFit?: "contain" | "cover";
+  autoPlay?: boolean;
   caseStudy?: {
     problem: string;
     approach: string;
@@ -127,6 +129,24 @@ export const projects: Project[] = [
       approach: "I built a native companion around OpenVPN Connect rather than claiming a standalone VPN engine.",
       implementation: "Swift and SwiftUI power profile selection and connection controls; the app displays macOS-reported states and attributable tunnel traffic.",
       results: "A macOS prototype showing profiles, connection states and observed traffic when the tunnel can be identified.",
+    },
+  },
+  {
+    title: "RTL Evidence Lab",
+    category: "Bilingual Evidence Review Demo",
+    description: "A bilingual Persian/English workspace for reviewing PDF table values, tracing them to source evidence, and exporting human-reviewed structured JSON.",
+    stack: ["Next.js", "React", "TypeScript", "FastAPI", "Python", "PDF.js", "SQLite", "Playwright", "GitHub Actions"],
+    publicSource: "https://github.com/parich9bd/RTL-Evidence-Lab-PDF/tree/feature/production-workspace",
+    hue: 200,
+    image: "/images/rtl-evidence-lab-cover.webp",
+    video: "/videos/RTL-Evidence-Lab-demo.mp4",
+    posterFit: "contain",
+    autoPlay: true,
+    caseStudy: {
+      problem: "Reviewing values from PDF tables requires a clear link between each value and its source evidence.",
+      approach: "A bilingual Persian/English workspace supports RTL and LTR layouts, PDF evidence inspection and human review.",
+      implementation: "The local demo combines Next.js and PDF.js with a FastAPI and SQLite backend, session restoration, Playwright and GitHub Actions.",
+      results: "Reviewers can restore a session and export verified, human-reviewed structured JSON.",
     },
   },
 ];
