@@ -473,7 +473,7 @@ export function Projects() {
                   )}
 
                   {p.title === "RTL Evidence Lab" && (
-                    <a className="proj__rtl-demo" href="/demos/rtl/index.html">
+                    <a className="proj__rtl-demo" href="/demos/rtl/">
                       <FileText size={18} aria-hidden="true" />
                       Try Demo
                       <ArrowUpRight size={16} aria-hidden="true" />
