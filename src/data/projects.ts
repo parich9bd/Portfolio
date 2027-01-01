@@ -135,7 +135,6 @@ export const projects: Project[] = [
     category: "Bilingual Evidence Review Demo",
     description: "A bilingual Persian/English workspace for reviewing PDF table values, tracing them to source evidence, and exporting human-reviewed structured JSON.",
     stack: ["Next.js", "React", "TypeScript", "FastAPI", "Python", "PDF.js", "SQLite", "Playwright", "GitHub Actions"],
-    publicSource: "https://github.com/parich9bd/RTL-Evidence-Lab-PDF/tree/feature/production-workspace",
     hue: 200,
     image: "/images/rtl-evidence-lab-cover.webp",
     video: "/videos/RTL-Evidence-Lab-demo.mp4",

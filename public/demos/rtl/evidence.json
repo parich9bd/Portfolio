@@ -1,0 +1,162 @@
+{
+  "page": 1,
+  "glyphs": [
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:37",
+      "text": "0",
+      "bbox": [
+        55,
+        128.898,
+        62.784,
+        142.898
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 37
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:38",
+      "text": "0",
+      "bbox": [
+        62.784,
+        128.898,
+        70.568,
+        142.898
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 38
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:39",
+      "text": "1",
+      "bbox": [
+        70.568,
+        128.898,
+        78.352,
+        142.898
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 39
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:40",
+      "text": "2",
+      "bbox": [
+        78.352,
+        128.898,
+        86.13600000000001,
+        142.898
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 40
+      }
+    }
+  ],
+  "original": "0012",
+  "header": [
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:23",
+      "text": "C",
+      "bbox": [
+        55,
+        84.691,
+        64.386,
+        97.691
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 23
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:24",
+      "text": "o",
+      "bbox": [
+        64.386,
+        84.691,
+        72.329,
+        97.691
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 24
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:25",
+      "text": "u",
+      "bbox": [
+        72.32900000000001,
+        84.691,
+        80.272,
+        97.691
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 25
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:26",
+      "text": "n",
+      "bbox": [
+        80.27199999999999,
+        84.691,
+        88.21499999999999,
+        97.691
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 26
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:27",
+      "text": "t",
+      "bbox": [
+        88.215,
+        84.691,
+        92.54400000000001,
+        97.691
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 27
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:28",
+      "text": " ",
+      "bbox": [
+        92.544,
+        84.691,
+        96.158,
+        97.691
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 28
+      }
+    },
+    {
+      "id": "c355e22c95c9c4a86d36cee6b087771bd4eb84d832f65aebc9c6ba60941ecd87:1:glyph:29",
+      "text": "A",
+      "bbox": [
+        96.15799999999999,
+        84.691,
+        105.54399999999998,
+        97.691
+      ],
+      "provenance": {
+        "engine": "pdfplumber",
+        "object_index": 29
+      }
+    }
+  ]
+}

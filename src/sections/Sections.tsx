@@ -464,7 +464,14 @@ export function Projects() {
                     </a>
                   )}
 
-                  {p.publicSource && (
+                  {p.title === "RTL Evidence Lab" && (
+                    <a href="/demos/rtl/index.html">
+                      {isFa ? "مشاهده نمونه" : "Open demo"}
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {p.publicSource && p.title !== "RTL Evidence Lab" && (
                     <a href={p.publicSource} target="_blank" rel="noopener noreferrer">
                       {isFa ? "کد منبع" : "Source code"}
                       <ArrowUpRight size={16} aria-hidden="true" />
