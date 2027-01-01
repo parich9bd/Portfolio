@@ -1,12 +1,7 @@
 import { useState } from "react";
-import { FileJson, Gauge, LayoutDashboard } from "lucide-react";
+import { Gauge, LayoutDashboard } from "lucide-react";
 
 const items = [
-  {
-    title: "RTL Evidence Lab", icon: FileJson,
-    en: { status: "In development", description: "Evidence-aware Persian and English PDF-to-JSON, in local development and not hosted yet." },
-    fa: { status: "در حال توسعه", description: "تبدیل PDF فارسی و انگلیسی به JSON با توجه به شواهد؛ در حال توسعه محلی و هنوز منتشر نشده است." },
-  },
   {
     title: "MotionParity", icon: Gauge,
     en: { status: "Planned", description: "Compare functional behaviour under normal and reduced-motion preferences." },

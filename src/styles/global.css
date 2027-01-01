@@ -2466,7 +2466,7 @@ dt {
 .upcoming__heading h2 { margin: .45rem 0 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; }
 .upcoming__eyebrow, .upcoming__status, .upcoming__top { font-family: var(--font-mono); letter-spacing: .08em; font-size: .72rem; }
 .upcoming__eyebrow, .upcoming__status { color: var(--accent); }
-.upcoming__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.upcoming__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
 .upcoming__card { min-width: 0; padding: clamp(1.3rem, 2.5vw, 2rem); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(240, 104, 79, .06), transparent 55%); transition: border-color .2s ease, transform .2s ease; }
 .upcoming__card:nth-child(2) { background: linear-gradient(215deg, rgba(240, 104, 79, .07), transparent 55%); }
 .upcoming__card:nth-child(3) { background: linear-gradient(25deg, rgba(240, 104, 79, .06), transparent 55%); }
