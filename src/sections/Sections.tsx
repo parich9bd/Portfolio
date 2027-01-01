@@ -1,3 +1,4 @@
+import { projectSummaries } from "../data/projectSummaries";
 import ProjectPreview from "../components/ProjectPreview";
 import SectionHeading from "../components/SectionHeading";
 import { site } from "../data/site";
@@ -405,6 +406,12 @@ export function Projects() {
                   </ul>
                 )}
 
+                <dl className="proj__summary">
+                  <div><dt>{isFa ? "مسئله" : "Problem"}</dt><dd>{projectSummaries[p.title][projectsLanguage].problem}</dd></div>
+                  <div><dt>{isFa ? "نقش من" : "My Role"}</dt><dd>{projectSummaries[p.title][projectsLanguage].role}</dd></div>
+                  <div><dt>{isFa ? "نتیجه" : "Outcome"}</dt><dd>{projectSummaries[p.title][projectsLanguage].outcome}</dd></div>
+                </dl>
+
                 {isFa && translated?.caseStudy && (
                   <details className="proj__case-study">
                     <summary>جزئیات پروژه</summary>
@@ -466,7 +473,7 @@ export function Projects() {
                   )}
 
                   {p.title === "RTL Evidence Lab" && (
-                    <a className="proj__rtl-demo" href="/demos/rtl/">
+                    <a className="proj__rtl-demo" href="/demos/rtl/index.html">
                       <FileText size={18} aria-hidden="true" />
                       Try Demo
                       <ArrowUpRight size={16} aria-hidden="true" />

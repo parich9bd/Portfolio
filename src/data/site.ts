@@ -9,7 +9,7 @@ export const site = {
   headline: ["I BUILD", "DIGITAL EXPERIENCES", "THAT FEEL DIFFERENT."],
 
   intro:
-    "I build thoughtful digital experiences where creative design meets clean, reliable code.",
+    "I build responsive storefronts, dashboards, and interactive web applications.",
 
   email: "Parichehrabedzadeh@gmail.com",
 

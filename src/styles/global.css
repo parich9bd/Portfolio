@@ -2535,3 +2535,9 @@ dt {
 .proj__body a.proj__rtl-demo:hover { background:#982727; color:#fff; text-decoration:none; transform:translateY(-2px); }
 .proj__body a.proj__rtl-demo:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 @media (prefers-reduced-motion:reduce) { .proj__body a.proj__rtl-demo { transition:none; } .proj__body a.proj__rtl-demo:hover { transform:none; } }
+
+.proj__summary { display: grid; gap: .5rem; margin: 1.25rem 0; font-size: .9rem; line-height: 1.6; }
+.proj__summary div { display: flex; flex-wrap: wrap; column-gap: .45rem; }
+.proj__summary dt { color: var(--accent); font-weight: 600; }
+.proj__summary dt::after { content: " —"; }
+.proj__summary dd { margin: 0; flex: 1 1 16rem; color: var(--muted); }

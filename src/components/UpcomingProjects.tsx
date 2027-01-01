@@ -1,16 +1,31 @@
 import { useState } from "react";
-import { Gauge, LayoutDashboard } from "lucide-react";
+import { Bot, Flag, Gauge, LayoutDashboard, ListChecks } from "lucide-react";
 
 const items = [
   {
-    title: "MotionParity", icon: Gauge,
-    en: { status: "Planned", description: "Compare functional behaviour under normal and reduced-motion preferences." },
-    fa: { status: "در برنامه", description: "مقایسه رفتار عملکردی در حالت حرکت معمولی و حالت کاهش حرکت." },
+    title: "Dashboard Collection", icon: LayoutDashboard,
+    en: { status: "In development", description: "A series of reusable, customisable admin dashboards planned for sale. Coming soon." },
+    fa: { status: "در حال توسعه", description: "مجموعه‌ای از داشبوردهای مدیریتی قابل استفاده مجدد و شخصی‌سازی، با برنامه عرضه برای فروش؛ به‌زودی." },
   },
   {
-    title: "Dashboard One", icon: LayoutDashboard,
-    en: { status: "In development", description: "A reusable store-admin dashboard and product template, not yet for sale." },
-    fa: { status: "در حال توسعه", description: "قالبی قابل استفاده مجدد برای داشبورد مدیریت فروشگاه؛ هنوز برای فروش عرضه نشده است." },
+    title: "MotionParity", icon: Gauge,
+    en: { status: "Planned", description: "Compare website interaction behaviour with and without motion." },
+    fa: { status: "در برنامه", description: "مقایسه رفتار تعاملات وب‌سایت با حرکت و بدون حرکت." },
+  },
+  {
+    title: "CatalogGuard", icon: ListChecks,
+    en: { status: "Planned", description: "Business automation for finding catalogue price, stock and data inconsistencies." },
+    fa: { status: "در برنامه", description: "اتوماسیون کسب‌وکار برای شناسایی ناسازگاری قیمت، موجودی و داده‌های کاتالوگ." },
+  },
+  {
+    title: "Persian AI Evaluation Lab", icon: Bot,
+    en: { status: "Planned research", description: "Evaluate AI performance on Persian web tasks with measurable accuracy and error analysis." },
+    fa: { status: "پژوهش برنامه‌ریزی‌شده", description: "ارزیابی عملکرد هوش مصنوعی در وظایف وب فارسی با سنجش دقت و تحلیل خطا." },
+  },
+  {
+    title: "Telegram Racing Mini App", icon: Flag,
+    en: { status: "Exploratory side project", description: "A lightweight racing game for learning and experimentation." },
+    fa: { status: "پروژه جانبی اکتشافی", description: "یک بازی مسابقه‌ای سبک برای یادگیری و تجربه‌کردن." },
   },
 ] as const;
 
