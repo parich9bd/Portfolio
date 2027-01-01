@@ -12,7 +12,6 @@ export interface Project {
   poster?: string;
   posterFit?: "contain" | "cover";
   videoFit?: "contain" | "cover";
-  autoPlay?: boolean;
   caseStudy?: {
     problem: string;
     approach: string;
@@ -141,7 +140,6 @@ export const projects: Project[] = [
     image: "/images/rtl-evidence-lab-cover.webp",
     video: "/videos/RTL-Evidence-Lab-demo.mp4",
     posterFit: "contain",
-    autoPlay: true,
     caseStudy: {
       problem: "Reviewing values from PDF tables requires a clear link between each value and its source evidence.",
       approach: "A bilingual Persian/English workspace supports RTL and LTR layouts, PDF evidence inspection and human review.",

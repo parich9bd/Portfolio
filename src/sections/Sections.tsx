@@ -381,7 +381,7 @@ export function Projects() {
               id={`project-${p.title.toLowerCase()}`}
               className={`proj reveal ${i % 2 ? "proj--flip" : ""}`}
             >
-              <ProjectPreview title={p.title} video={p.video} poster={p.poster ?? p.image} posterFit={p.posterFit} videoFit={p.videoFit} isFa={isFa} autoPlay={p.autoPlay} />
+              <ProjectPreview title={p.title} video={p.video} poster={p.poster ?? p.image} posterFit={p.posterFit} videoFit={p.videoFit} isFa={isFa} />
 
               <div className="proj__body">
                 <span className="mono">
