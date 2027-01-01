@@ -2530,3 +2530,8 @@ dt {
 .proj__permalink { display: inline-flex; gap: .35rem; margin: .35rem 0 .6rem; color: var(--accent); font-size: .78rem; text-decoration: none; }
 .proj__permalink:hover { text-decoration: underline; }
 .proj__recording-note { border-inline-start: 2px solid var(--accent); padding-inline-start: .8rem; font-size: .86rem; }
+
+.proj__body a.proj__rtl-demo { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:4px; background:#bd3838; color:#fff; font-weight:700; text-decoration:none; transition:background .18s ease, transform .18s ease; }
+.proj__body a.proj__rtl-demo:hover { background:#982727; color:#fff; text-decoration:none; transform:translateY(-2px); }
+.proj__body a.proj__rtl-demo:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { .proj__body a.proj__rtl-demo { transition:none; } .proj__body a.proj__rtl-demo:hover { transform:none; } }

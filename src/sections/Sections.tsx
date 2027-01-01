@@ -6,6 +6,7 @@ import { skills } from "../data/skills";
 import { experience } from "../data/experience";
 import {
   ArrowUpRight,
+  FileText,
   Github,
   Linkedin,
   Instagram,
@@ -465,8 +466,9 @@ export function Projects() {
                   )}
 
                   {p.title === "RTL Evidence Lab" && (
-                    <a href="/demos/rtl/index.html">
-                      {isFa ? "مشاهده نمونه" : "Open demo"}
+                    <a className="proj__rtl-demo" href="/demos/rtl/">
+                      <FileText size={18} aria-hidden="true" />
+                      Try Demo
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                   )}
